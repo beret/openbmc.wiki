@@ -12,8 +12,12 @@ upstream-focused board layer built by @jtru. Lots of foundational spelunking to 
 * revise fan curves and temperatures to integrate more board sensors, still as generic cpu zone and board zone
 * add m.2 board temp decoding, decode voltage rails where we can determine and validate clear multiplier, without reflashing to stock
 * fix fan service mapping so it works/references actual device paths.
-* ensure fans have a safe fallback for startup, then spin down as sensors come online (CPU)
-
+* ensure fans have a safe fallback for startup, then spin down as sensors come online (wait for CPU temp)
+* decode EEPROM and expose board SN, both physical OOB (dedicated, shared) interfaces etc. in redfish.
+* replace generic IPMI SDR table with static table of actual sensors, try to preserve original addressing. (mapping incomplete, still not exposing unverified voltage/current rail sensors.
+* cherry-pick: enable SEL logger
+* make x86 power controller log events to phosphor-logging
+* make bmcweb/redfish refer to phosphor-logging and properly expose events.
 
 
 ### maintainability/velocity
