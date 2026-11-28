@@ -9,6 +9,11 @@ upstream-focused board layer built by @jtru. Lots of foundational spelunking to 
 * fix build labels by fetching in board tags from official openBMC
 * add generous sensor thresholds based on generic high limit temps and speed ranges for loud tiny server fans
 * revise fan curves and temperatures to integrate more board sensors, still as generic cpu zone and board zone
+* add m.2 board temp decoding, decode voltage rails where we can determine and validate clear multiplier, without reflashing to stock
+* fix fan service mapping so it works/references actual device paths.
+* ensure fans have a safe fallback for startup, then spin down as sensors come online (CPU)
+
+
 
 ### maintainability/velocity
 * add shared build caching in the default local.conf, so most builds can be < 5 minutes
