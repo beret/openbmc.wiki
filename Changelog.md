@@ -22,6 +22,7 @@ upstream-focused board layer built by @jtru. He has done lots of foundational sp
 * cherry-pick: enable SEL logger - the BIOS polls this I guess?  (limited result granularity) - may not be worth keeping.
 * make x86 power controller log events to phosphor-logging
 * make bmcweb/redfish refer to phosphor-logging and properly expose events.
+* correct AMD/Ryzen driver KCONFIG flag, so it resolves and can at least be tested.
 
 ### maintainability/velocity
 * add shared build caching in the default local.conf, so most builds can be < 5 minutes
