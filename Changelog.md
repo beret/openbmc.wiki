@@ -1,8 +1,11 @@
 OpenBMCs are like onions. They have layers. Below are my non-standard changes from each, for tracking and upstreaming where appropriate.
-My general philosophy is towards vanilla components and predictability/simplicity. So I pick the modern more supported fan control path. X86-power-control is a bit non-standard, but hacking on little bits of redfish telemetry so far rather than switching to phosphor-state-machine.
+My general philosophy is towards vanilla components and predictability/simplicity. So I pick the modern more supported fan control path. X86-power-control is a bit non-standard, but it *works* and I know that didn’t come easily. So far I’m hacking on little bits of redfish telemetry so far rather than switching to phosphor-state-machine.
+
+Matching stock capabilities is nice to have, and a reference, but not a strong requirement since MegaRAC is not my favorite. IPMI support is limited, and redfish support is the primary API target, even if curl is a lousy redfishtool. Trying to integrate in incremental testable slices, so any change can be explainable and valued based on actual benefits, rather than just being in stock system.
+
 
 ## meta-gigabyte/meta-mc12-le0
-upstream-focused board layer built by @jtru. Lots of foundational spelunking to make it a bootable system, expose resources.
+upstream-focused board layer built by @jtru. He has done lots of foundational spelunking to make it a bootable system, testable, and expose resources.
 
 * Fix eeprom reading to expose both dedicated and shared BMC interfaces (rather than only dedicated)
 * correct entity-manager fan mapping to match board ports
@@ -11,13 +14,13 @@ upstream-focused board layer built by @jtru. Lots of foundational spelunking to 
 * restore heartbeat functionality for BMC LED, and document and enable front status light for panel headers.
 * remove unnecessary Intel CPU service dependency
 * fix build labels by fetching in board tags from official openBMC
-* add generous sensor thresholds based on generic high limit temps and speed ranges for loud tiny server fans
+* add generous sensor thresholds and alerting to redfish/phosphor based on generic high limit temps and speed ranges for loud tiny server fans
 * revise fan curves and temperatures to integrate more board sensors. split as generic cpu zone and board zone (using CPU & other board temp sensors and targeting max relative to 90c CPU or 80c passive max temps.
 * add m.2 board temp decoding, decode voltage rails where we can determine and validate clear multiplier, without reflashing to stock
 * fix fan service mapping so it works/references actual device paths.
 * ensure fans have a safe fallback for startup, then spin down as sensors come online (wait for CPU temp)
 * replace generic IPMI SDR table with static table of actual sensors, try to preserve original addressing. (mapping incomplete, still not exposing unverified voltage/current rail sensors.
-* cherry-pick: enable SEL logger
+* cherry-pick: enable SEL logger - the BIOS polls this I guess?  (limited result granularity) - may not be worth keeping.
 * make x86 power controller log events to phosphor-logging
 * make bmcweb/redfish refer to phosphor-logging and properly expose events.
 
