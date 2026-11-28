@@ -1,4 +1,4 @@
-OpenBMCs are like onions. They have layers. Below are changes from each, for tracking and upstreaming where appropriate.
+OpenBMCs are like onions. They have layers. Below are my non-standard changes from each, for tracking and upstreaming where appropriate.
 
 ## meta-gigabyte/meta-mc12-le0
 upstream-focused board layer built by @jtru. Lots of foundational spelunking to make it a bootable system, expose resources.
@@ -13,6 +13,7 @@ upstream-focused board layer built by @jtru. Lots of foundational spelunking to 
 ### maintainability/velocity
 * add shared build caching in the default local.conf, so most builds can be < 5 minutes
 * bump web/redfish upload size so FW upgrades work again.
+
 ### security
 * add a distribution variant (bringup) to hold extra testing and telemetry tools, without requiring them in the base build.
 * prepare for ability to ship non-root, generic FW: dynamically provision non-root `admin` like the stock MegaRAC account.
