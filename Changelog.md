@@ -7,9 +7,12 @@ upstream-focused board layer built by @jtru. Lots of foundational spelunking to 
 * Fix eeprom reading to expose both dedicated and shared BMC interfaces (rather than only dedicated)
 * correct entity-manager fan mapping to match board ports
 * cherry-pick: add the entity manager json definition
+* cherry-pick: add led group configuration
+* restore heartbeat functionality for BMC LED, and document and enable front status light for panel headers.
+* remove unnecessary Intel CPU service dependency
 * fix build labels by fetching in board tags from official openBMC
 * add generous sensor thresholds based on generic high limit temps and speed ranges for loud tiny server fans
-* revise fan curves and temperatures to integrate more board sensors, still as generic cpu zone and board zone
+* revise fan curves and temperatures to integrate more board sensors. split as generic cpu zone and board zone (using CPU & other board temp sensors and targeting max relative to 90c CPU or 80c passive max temps.
 * add m.2 board temp decoding, decode voltage rails where we can determine and validate clear multiplier, without reflashing to stock
 * fix fan service mapping so it works/references actual device paths.
 * ensure fans have a safe fallback for startup, then spin down as sensors come online (wait for CPU temp)
