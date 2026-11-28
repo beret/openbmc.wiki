@@ -1,8 +1,7 @@
-OpenBMCs are like onions. They have layers. Below are my non-standard changes from each, for tracking and upstreaming where appropriate.
+OpenBMCs are like onions. They have layers. Below are my fork’s changes in each, for tracking and upstreaming where appropriate.
 My general philosophy is towards vanilla components and predictability/simplicity. So I pick the modern more supported fan control path. X86-power-control is a bit non-standard, but it *works* and I know that didn’t come easily. So far I’m hacking on little bits of redfish telemetry so far rather than switching to phosphor-state-machine.
 
-Matching stock capabilities is nice to have, and a reference, but not a strong requirement since MegaRAC is not my favorite. IPMI support is limited, and redfish support is the primary API target, even if curl is a lousy redfishtool. Trying to integrate in incremental testable slices, so any change can be explainable and valued based on actual benefits, rather than just being in stock system.
-
+Matching stock capabilities is nice to have, and a reference, but not a strong requirement since MegaRAC is not my favorite, and BIOS is old. IPMI support is limited, and redfish support is my primary API target, even if curl is a lousy redfishtool. Trying to integrate in incremental testable slices, so any change can be explainable and valued based on actual benefits, rather than just being like stock system.
 
 ## meta-gigabyte/meta-mc12-le0
 upstream-focused board layer built by @jtru. He has done lots of foundational spelunking to make it a bootable system, testable, and expose resources.
