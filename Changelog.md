@@ -1,5 +1,5 @@
 OpenBMCs are like onions. They have layers. Below are my non-standard changes from each, for tracking and upstreaming where appropriate.
-My general philosophy is towards vanilla components and predictability/simplicity. So I pick the modern more supported Dan control path. X86-power-control is a bit non-standard, but hacking on little bits of redfish telemetry so far rather than switching to phosphor-state-machine.
+My general philosophy is towards vanilla components and predictability/simplicity. So I pick the modern more supported fan control path. X86-power-control is a bit non-standard, but hacking on little bits of redfish telemetry so far rather than switching to phosphor-state-machine.
 
 ## meta-gigabyte/meta-mc12-le0
 upstream-focused board layer built by @jtru. Lots of foundational spelunking to make it a bootable system, expose resources.
