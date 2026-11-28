@@ -3,6 +3,23 @@ OpenBMCs are like onions. They have layers. Below are changes from each, for tra
 ## meta-gigabyte/meta-mc12-le0
 upstream-focused board layer built by @jtru. Lots of foundational spelunking to make it a bootable system, expose resources.
 
+* Fix eeprom reading to expose both dedicated and shared BMC interfaces (rather than only dedicated)
+* correct entity-manager fan mapping to match board ports
+* cherry-pick: add the entity manager json definition
+* fix build labels by fetching in board tags from official openBMC
+* add generous sensor thresholds based on generic high limit temps and speed ranges for loud tiny server fans
+* revise fan curves and temperatures to integrate more board sensors, still as generic cpu zone and board zone
+
+### maintainability/velocity
+* add shared build caching in the default local.conf, so most builds can be < 5 minutes
+
+### security
+* add a distribution variant (bringup) to hold extra testing and telemetry tools, without requiring them in the base build.
+* prepare for ability to ship non-root, generic FW: dynamically provision non-root `admin` like the stock MegaRAC account.
 
 ## meta-node804
 a niche system-integration layer for a my system target: a quiet NAS in a SFF case node804. The chassis layer is not intended for upstream, but is a hobbyist example of how one might integrate it to a consumer device.
+
+* systemd service & script to read host-side sensors and push them to the BMC over ipmi or redfish into ExternalSensor devices defined in oBMC.
+* multi-zone fan policy to keep HDD cages, NVMe riser card, and motherboard chambers and NVME controllers quiet and in ideal ranges per device type.
+* revised thresholds upper and lower limits and warnings for low-speed consumer fans, mapped to design ranges of the mix of fans in use. Allow for inconsistent readings as tach unreliable at low RPMs (see AMD example)
