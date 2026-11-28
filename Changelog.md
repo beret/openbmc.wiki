@@ -16,12 +16,10 @@ upstream-focused board layer built by @jtru. Lots of foundational spelunking to 
 * add m.2 board temp decoding, decode voltage rails where we can determine and validate clear multiplier, without reflashing to stock
 * fix fan service mapping so it works/references actual device paths.
 * ensure fans have a safe fallback for startup, then spin down as sensors come online (wait for CPU temp)
-* decode EEPROM and expose board SN, both physical OOB (dedicated, shared) interfaces etc. in redfish.
 * replace generic IPMI SDR table with static table of actual sensors, try to preserve original addressing. (mapping incomplete, still not exposing unverified voltage/current rail sensors.
 * cherry-pick: enable SEL logger
 * make x86 power controller log events to phosphor-logging
 * make bmcweb/redfish refer to phosphor-logging and properly expose events.
-
 
 ### maintainability/velocity
 * add shared build caching in the default local.conf, so most builds can be < 5 minutes
@@ -31,6 +29,10 @@ upstream-focused board layer built by @jtru. Lots of foundational spelunking to 
 ### security
 * add a distribution variant (bringup) to hold extra testing and telemetry tools, without requiring them in the base build.
 * prepare for ability to ship non-root, generic FW: dynamically provision non-root `admin` like the stock MegaRAC account.
+
+### maybe relevant beyond just meta-mc12-le0
+* decode EEPROM and expose board SN, both physical OOB (dedicated, shared) interfaces etc. in redfish. (could be valuable for general gigabyte eeprom decoding, which only covered the first MAC.)
+* patch ipmi signaling so we remember state/flags and acknowledge changes from Linux kernel. Maybe applicable to upstream, but a compliance fix, not one with any identities impact aside from dmesg warnings. 5bed178a85552d352ee85beaa7d3482f49b684ea
 
 ## meta-node804
 a niche system-integration layer for a my system target: a quiet NAS in a SFF case node804. The chassis layer is not intended for upstream, but is a hobbyist example of how one might integrate it to a consumer device.
