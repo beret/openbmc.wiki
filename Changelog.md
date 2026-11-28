@@ -13,6 +13,7 @@ upstream-focused board layer built by @jtru. Lots of foundational spelunking to 
 ### maintainability/velocity
 * add shared build caching in the default local.conf, so most builds can be < 5 minutes
 * bump web/redfish upload size so FW upgrades work again.
+* not in tree yet: helper script for making multiple build targets and distros. Especially helpful for fish-shell users (bitbake setup is all POSIX) and systems with generic paths (/home/user examples in packages look like build-path leakage if that’s also the actual home directory.)
 
 ### security
 * add a distribution variant (bringup) to hold extra testing and telemetry tools, without requiring them in the base build.
@@ -21,6 +22,9 @@ upstream-focused board layer built by @jtru. Lots of foundational spelunking to 
 ## meta-node804
 a niche system-integration layer for a my system target: a quiet NAS in a SFF case node804. The chassis layer is not intended for upstream, but is a hobbyist example of how one might integrate it to a consumer device.
 
+### software integration
 * systemd service & script to read host-side sensors and push them to the BMC over ipmi or redfish into ExternalSensor devices defined in oBMC.
+
+### hardware integration
 * multi-zone fan policy to keep HDD cages, NVMe riser card, and motherboard chambers and NVME controllers quiet and in ideal ranges per device type.
 * revised thresholds upper and lower limits and warnings for low-speed consumer fans, mapped to design ranges of the mix of fans in use. Allow for inconsistent readings as tach unreliable at low RPMs (see AMD example)
