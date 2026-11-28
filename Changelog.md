@@ -12,7 +12,7 @@ upstream-focused board layer built by @jtru. Lots of foundational spelunking to 
 
 ### maintainability/velocity
 * add shared build caching in the default local.conf, so most builds can be < 5 minutes
-
+* bump web/redfish upload size so FW upgrades work again.
 ### security
 * add a distribution variant (bringup) to hold extra testing and telemetry tools, without requiring them in the base build.
 * prepare for ability to ship non-root, generic FW: dynamically provision non-root `admin` like the stock MegaRAC account.
