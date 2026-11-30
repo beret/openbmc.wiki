@@ -1,34 +1,34 @@
 OpenBMCs are like onions. They have layers. Below are my fork’s changes in each, for tracking and upstreaming where appropriate.
 My general philosophy is towards vanilla components and predictability/simplicity. So I pick the modern more supported fan control path. X86-power-control is a bit non-standard, but it *works* and I know that didn’t come easily. So far I’m hacking on little bits of redfish telemetry so far rather than switching to phosphor-state-machine.
 
-Matching stock capabilities is nice to have, and a reference, but not a strong requirement since MegaRAC is not my favorite, and BIOS is old. IPMI support is limited, and redfish support is my primary API target, even if curl is a lousy redfishtool. Trying to integrate in incremental testable slices, so any change can be explainable and valued based on actual benefits, rather than just being like stock system.
+Matching stock capabilities is nice to have, and a reference, but not a strong requirement IMHO since MegaRAC is not my favorite, and BIOS is clunky. Redfish support is my primary API target, even if curl is a lousy redfishtool. IPMI support is limited but I'm trying to improve it when convenient. Trying to integrate in incremental testable slices, so any change can be explainable and valued based on actual benefits, rather than just matching stock system.
 
 ## meta-gigabyte/meta-mc12-le0
-upstream-focused board layer built by @jtru. He has done lots of foundational spelunking to make it a bootable system, testable, and expose resources.
+upstream-focused board layer built by @jtru. He has done lots of foundational work and spelunking to make it a bootable system, testable, and expose resources.
 
 ### Cherrypicks from PR #3
 * add the entity manager json definition (@alufers and @proxer05)
 * add led group configuration (@proxer05)
 * enable SEL logger (@proxer05) - the BIOS reads this for display (limited result granularity) - may not be worth keeping.
-* reserve memory window for shared SMBIOS communication
+* reserve memory window for shared SMBIOS communication (@proxer05)
 
 #### Reimplemented/refactored
 * Internal ethernet/USB gadget for virtual redfish interface host <> BMC - with systemd handlers rather than polling
-* capturing SMBIOS from host via shared memory push
+* capturing SMBIOS tables from host via shared memory push
 * split SMBIOS trace into bringup layer component
 * ingestion of SMBIOS into unified DIMM objects
 
 #### Additions
-* responding to and capturing BIOS configs when sent to BMC via boot signaling
-* TODO: create and provide unique redfish credentials to the BIOS, so it can manage the BMC from BIOS
+* capturing BIOS configs and replying with them when sent to BMC via boot signaling and memory copy
 
+#### Incomplete
+* TODO: create and provide unique redfish service credentials to the BIOS, so it can manage the BMC from BIOS, and do this communication over link-local ethernet (There is also a host bootstrap feature in redfish spec, not building that for now.)
+* TODO: docs/smbios-and-inventory.md + README - Docs are good, and were useful for understanding implementation, will need to revise the reflect the actual implementation, and assess what other practical needs there are.
 
-#### Not ported, add if necessary:
-* docs/smbios-and-inventory.md + README
+#### No port planned, add if necessary:
 * custom dev_id.json - some magic numbers and unclear current benefit. Solved BMC versioning by origin tag fetch instead. (below)
-* Logging unhandled IPMI events - phosphor-ipmi-host/log-unhandled-ipmi.patch - Could be added to bringup
+* Logging unhandled IPMI events - phosphor-ipmi-host/log-unhandled-ipmi.patch - Could be added to bringup, added a subset of that currently for SMBIOS implementation bringup
 * USB bringup diagnostic capture - internal loopback interface already working
-* passing BMC credentials to the BIOS for internal redfish uses - not implementing, will use specific role-limited users instead. (There is also a host bootstrap feature in redfish spec, not building that for now.)
 
 ### Sensors
 * Decode M.2 board temp sensor
