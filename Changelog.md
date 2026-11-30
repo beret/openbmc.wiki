@@ -7,38 +7,56 @@ Matching stock capabilities is nice to have, and a reference, but not a strong r
 upstream-focused board layer built by @jtru. He has done lots of foundational spelunking to make it a bootable system, testable, and expose resources.
 
 ### Cherrypicks from PR #3
-* cherry-pick: add the entity manager json definition (@alufers and @proxer05)
-* cherry-pick: add led group configuration (@proxer05)
-* cherry-pick: enable SEL logger (@proxer05) - the BIOS reads this for display (limited result granularity) - may not be worth keeping.
+* add the entity manager json definition (@alufers and @proxer05)
+* add led group configuration (@proxer05)
+* enable SEL logger (@proxer05) - the BIOS reads this for display (limited result granularity) - may not be worth keeping.
+* reserve memory window for shared SMBIOS communication
 
 #### Reimplemented/refactored
 * Internal ethernet/USB gadget for virtual redfish interface host <> BMC - with systemd handlers rather than polling
-* 
+* capturing SMBIOS from host via shared memory push
+* split SMBIOS trace into bringup layer component
+* ingestion of SMBIOS into unified DIMM objects
+* TODO: create and provide redfish credentials to the BIOS, so it can manage the BMC from BIOS
+* responding to and capturing BIOS configs when sent to BMC via boot signaling
 
 #### Not ported, add if necessary:
 * docs/smbios-and-inventory.md + README
-* custom dev_id.json - some magic numbers and unclear current benefit. Solved BMC versioning by origin tag fetch instead.
+* custom dev_id.json - some magic numbers and unclear current benefit. Solved BMC versioning by origin tag fetch instead. (below)
 * Logging unhandled IPMI events - phosphor-ipmi-host/log-unhandled-ipmi.patch - Could be added to bringup
-* USB bringup diagnostic capture - internal loopback interface working
+* USB bringup diagnostic capture - internal loopback interface already working
 
-### 
-* Fix EEPROM reading to expose both dedicated and shared BMC interfaces (rather than only dedicated)
-* correct `entity-manager` fan mapping to match board ports
-* restore heartbeat functionality for BMC LED, and document and enable front bicolor status light on panel headers.
-* remove unnecessary Intel CPU service dependency
-* add generous sensor thresholds and alerting to redfish/phosphor based on generic high limit temps and speed ranges for loud tiny server fans
-* Revise fan curves and temperatures to integrate more board sensors. Split as generic cpu zone and board zone (using CPU & other board temp sensors and targeting max relative to 90c CPU or 80c passive max temps.
+### Sensors
 * Decode m.2 board temp sensor, decode voltage rails where we can determine and validate clear multiplier, without reflashing to stock
+
+
+### Fans
+* correct `entity-manager` fan mapping to match board ports
 * fix fan service mapping so it works/references actual device paths.
+* add generous sensor thresholds based on generic high limit temps and speed ranges for loud tiny 10k server fans
+* Revise fan curves and temperatures to integrate more board sensors
+* Dual zone thermals: cpu zone and board zone (combining CPU & board temp sensors) Different ramp for each category: targeting max relative to 90c CPU or 80c passive max temps.
 * ensure fans have a safe fallback for startup, then spin down as sensors come online (wait for CPU temp)
-* replace generic IPMI SDR table with static table of actual sensors, try to preserve original addressing. (mapping incomplete, still not exposing unverified voltage/current rail sensors.
+
+### LEDs
+* restore heartbeat functionality for BMC LED
+* document and enable front bicolor status light on panel headers.
+
+
+### Enumeration
+* replace generic IPMI SDR table with static table of actual sensors, try to preserve original addressing. (mapping incomplete, still not exposing unverified voltage/current rail sensors.)
+
+### Logging
 * make x86 power controller log events to phosphor-logging
 * make bmcweb/redfish refer to phosphor-logging and properly expose events.
-* Correct AMD/Ryzen driver KCONFIG flag, so it resolves and can at least be tested.
+* Log sensor/fan threshold assertions to phosphor-logging
+* set bmcweb/redfish to ingest logging from phosphor logging
 
 ### Maintainability/Velocity
 * add shared build caching in the default local.conf, so most builds can be < 5 minutes
 * bump web/redfish upload size to 65MB so FW upgrades work again.
+* remove unnecessary Intel CPU service dependency
+* Correct AMD/Ryzen driver KCONFIG flag, so it resolves and can at least be tested
 * not code: fix build labels by fetching in board tags from official openBMC while in your forked repo
 ```
 git fetch https://github.com/openbmc/openbmc.git 'refs/tags/*:refs/tags/*
@@ -47,7 +65,7 @@ git fetch https://github.com/openbmc/openbmc.git 'refs/tags/*:refs/tags/*
 
 ### Security
 * add a distribution variant (bringup) to hold extra testing and telemetry tools, without requiring them in the base build.
-* prepare for ability to ship non-root, generic FW: dynamically provision non-root `admin` like the stock MegaRAC account.
+* prepare for ability to ship non-root, generic FW: dynamically provision non-root `admin` with EEPROM serial as first-use password like the stock MegaRAC account. Failure to configure should fail-open with console login available on UART, and admin account password fallback to default OpenBMC password.
 
 ### Maybe relevant beyond just meta-mc12-le0
 * decode EEPROM and expose board SN, both physical OOB (dedicated, shared) interfaces etc. in Redfish. (could be valuable for general Gigabyte EEPROM decoding in entity-manager, which only covered the first MAC.)
