@@ -32,7 +32,7 @@ upstream-focused board layer built by @jtru. He has done lots of foundational wo
 
 ### Sensors
 * Decode M.2 board temp sensor
-* Decode expose voltage rails where we can determine and validate clear multiplier (others may want reflash to stock to compare values)
+* Decode expose voltage rails where we can determine and validate clear multiplier
 
 ### Fans
 * correct `entity-manager` fan mapping to match board ports
