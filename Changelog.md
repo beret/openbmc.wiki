@@ -17,22 +17,26 @@ upstream-focused board layer built by @jtru. He has done lots of foundational sp
 * capturing SMBIOS from host via shared memory push
 * split SMBIOS trace into bringup layer component
 * ingestion of SMBIOS into unified DIMM objects
-* TODO: create and provide redfish credentials to the BIOS, so it can manage the BMC from BIOS
+
+#### Additions
 * responding to and capturing BIOS configs when sent to BMC via boot signaling
+* TODO: create and provide unique redfish credentials to the BIOS, so it can manage the BMC from BIOS
+
 
 #### Not ported, add if necessary:
 * docs/smbios-and-inventory.md + README
 * custom dev_id.json - some magic numbers and unclear current benefit. Solved BMC versioning by origin tag fetch instead. (below)
 * Logging unhandled IPMI events - phosphor-ipmi-host/log-unhandled-ipmi.patch - Could be added to bringup
 * USB bringup diagnostic capture - internal loopback interface already working
+* passing BMC credentials to the BIOS for internal redfish uses - not implementing, will use specific role-limited users instead. (There is also a host bootstrap feature in redfish spec, not building that for now.)
 
 ### Sensors
-* Decode m.2 board temp sensor, decode voltage rails where we can determine and validate clear multiplier, without reflashing to stock
-
+* Decode M.2 board temp sensor
+* Decode expose voltage rails where we can determine and validate clear multiplier (others may want reflash to stock to compare values)
 
 ### Fans
 * correct `entity-manager` fan mapping to match board ports
-* fix fan service mapping so it works/references actual device paths.
+* fix fan mapping so automate fan control works, and references specific device paths.
 * add generous sensor thresholds based on generic high limit temps and speed ranges for loud tiny 10k server fans
 * Revise fan curves and temperatures to integrate more board sensors
 * Dual zone thermals: cpu zone and board zone (combining CPU & board temp sensors) Different ramp for each category: targeting max relative to 90c CPU or 80c passive max temps.
@@ -42,7 +46,6 @@ upstream-focused board layer built by @jtru. He has done lots of foundational sp
 * restore heartbeat functionality for BMC LED
 * document and enable front bicolor status light on panel headers.
 
-
 ### Enumeration
 * replace generic IPMI SDR table with static table of actual sensors, try to preserve original addressing. (mapping incomplete, still not exposing unverified voltage/current rail sensors.)
 
@@ -50,7 +53,6 @@ upstream-focused board layer built by @jtru. He has done lots of foundational sp
 * make x86 power controller log events to phosphor-logging
 * make bmcweb/redfish refer to phosphor-logging and properly expose events.
 * Log sensor/fan threshold assertions to phosphor-logging
-* set bmcweb/redfish to ingest logging from phosphor logging
 
 ### Maintainability/Velocity
 * add shared build caching in the default local.conf, so most builds can be < 5 minutes
@@ -64,13 +66,13 @@ git fetch https://github.com/openbmc/openbmc.git 'refs/tags/*:refs/tags/*
 * not-in-tree yet: helper script for making multiple build targets and distros. Especially helpful for fish-shell users (bitbake setup is all POSIX) and systems with generic paths (/home/user examples in packages look like build-path leakage if that’s also the actual home directory.)
 
 ### Security
-* add a distribution variant (bringup) to hold extra testing and telemetry tools, without requiring them in the base build.
+* add a distribution variant (`bringup`) to hold extra testing and telemetry tools, without requiring them in the base build.
 * prepare for ability to ship non-root, generic FW: dynamically provision non-root `admin` with EEPROM serial as first-use password like the stock MegaRAC account. Failure to configure should fail-open with console login available on UART, and admin account password fallback to default OpenBMC password.
 
 ### Maybe relevant beyond just meta-mc12-le0
-* decode EEPROM and expose board SN, both physical OOB (dedicated, shared) interfaces etc. in Redfish. (could be valuable for general Gigabyte EEPROM decoding in entity-manager, which only covered the first MAC.)
-* patch IPMI signaling so we remember state/flags and acknowledge changes from Linux kernel. Maybe applicable to upstream, but a compliance fix, no identified impact aside from dmesg warnings. 5bed178a85552d352ee85beaa7d3482f49b684ea
-* Gracefully handle new SEL entries when they have unmapped SDR errors/addresses, and preserve the message in a human readable way in phosphor-logging/Redfish as well.
+* GIGABYTE/entity-manager: decode EEPROM and expose board SN, both physical OOB (dedicated, shared) interfaces etc. in Redfish. (could be valuable for general Gigabyte EEPROM decoding in entity-manager, which only covered the first MAC.)
+* phosphor-ipmi-host: patch IPMI signaling so we remember state/flags and acknowledge changes from Linux kernel. Applicable to upstream fro platforms that also use the same onboard IPMI signal paths. Conformance fix, no identified impact aside from dmesg warnings. 5bed178a85552d352ee85beaa7d3482f49b684ea
+* Gracefully handle new SEL entries when they have unmapped SDR errors/addresses, and preserve the message in a human-readable way in phosphor-logging/Redfish as well.
 
 ## meta-node804
 A niche system-integration layer for a my system target: a quiet NAS in a SFF case node804. The chassis layer is incorrectly in top-level, not intended for upstream, but is a hobbyist example of how one might integrate it to a consumer device.
