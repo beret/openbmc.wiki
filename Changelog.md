@@ -47,7 +47,7 @@ upstream-focused board layer built by @jtru. He has done lots of foundational wo
 * document and enable front bicolor status light on panel headers.
 
 ### Enumeration
-* replace generic IPMI SDR table with static table of actual sensors, try to preserve original addressing. (mapping incomplete, still not exposing unverified voltage/current rail sensors.)
+* replace generic IPMI SDR table with static table of actual sensors, try to preserve original addressing where possible. 3db4e98ee9a713d65e415eb79652f1cd6a56678c
 
 ### Logging
 * make x86 power controller log events to phosphor-logging
